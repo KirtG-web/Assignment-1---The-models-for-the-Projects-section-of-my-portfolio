@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ project.title }}</title>
+</head>
+
+<body>
+
+    <h1>{{ project.title }}</h1>
+
+    {% if project.image %}
+    <img src="{{ project.image.url }}" width="400">
+    {% endif %}
+
+    <p>{{ project.description }}</p>
+
+    {% if project.url %}
+    <p>
+        <a href="{{ project.url }}" target="_blank">
+            Visit Project
+        </a>
+    </p>
+    {% endif %}
+
+    <h3>Skills Used:</h3>
+    <ul>
+        {% for skill in project.skills.all %}
+        <li>{{ skill.name }}</li>
+        {% empty %}
+        <li>No skills listed.</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="{% url 'project_list' %}">← Back to Projects</a>
+
+</body>
+
+</html>x
